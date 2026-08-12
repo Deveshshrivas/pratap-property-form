@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tell Aira what kind of property help you need.">
+  <title>Property enquiry</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="intro" aria-labelledby="form-title">
+      <p class="eyebrow">Aira Property Advisor</p>
+      <h1 id="form-title">Tell us what you’re looking for.</h1>
+      <p class="lede">Share your requirement and our property advisor will continue with you on WhatsApp.</p>
+      <div class="steps" aria-label="What happens next">
+        <span>1. Submit your requirement</span>
+        <span>2. Receive WhatsApp in about 15 minutes</span>
+        <span>3. Chat with Aira and find the right property</span>
+      </div>
+    </section>
+
+    <form class="enquiry-form" action="https://estate-ai-chatbot.vercel.app/api/public-property-enquiry" method="post">
+      <div class="form-grid">
+        <label class="field">
+          <span>Name <b aria-hidden="true">*</b></span>
+          <input name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Your full name">
+        </label>
+
+        <label class="field">
+          <span>WhatsApp mobile number <b aria-hidden="true">*</b></span>
+          <input name="mobile" type="tel" autocomplete="tel" inputmode="tel" minlength="10" maxlength="18" required placeholder="+91 98765 43210">
+        </label>
+
+        <label class="field field-wide">
+          <span>Email <b aria-hidden="true">*</b></span>
+          <input name="email" type="email" autocomplete="email" maxlength="200" required placeholder="you@example.com">
+        </label>
+
+        <label class="field">
+          <span>What would you like to do?</span>
+          <select name="property_purpose">
+            <option value="">Select an option</option>
+            <option value="buy">Buy a property</option>
+            <option value="rent">Rent a property</option>
+            <option value="sell">Sell a property</option>
+            <option value="invest">Property investment</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Preferred city</span>
+          <input name="city" type="text" maxlength="100" placeholder="For example, Bengaluru">
+        </label>
+
+        <label class="field">
+          <span>Approximate budget</span>
+          <input name="budget" type="text" maxlength="100" placeholder="For example, ₹80 lakh">
+        </label>
+
+        <label class="field">
+          <span>Where did you find us?</span>
+          <input name="platform_name" type="text" maxlength="120" placeholder="Google, Instagram, referral…">
+        </label>
+
+        <label class="field field-wide">
+          <span>How can we help? <b aria-hidden="true">*</b></span>
+          <textarea name="query_reason" rows="6" maxlength="2000" required placeholder="Tell us the property type, location, timeline, or any concern you want help with."></textarea>
+        </label>
+      </div>
+
+      <label class="consent">
+        <input name="whatsapp_consent" type="checkbox" value="yes" required>
+        <span>I agree to receive a WhatsApp message about this property enquiry and understand I can opt out at any time. <b aria-hidden="true">*</b></span>
+      </label>
+
+      <label class="website-field" aria-hidden="true">
+        Website
+        <input name="website" type="text" tabindex="-1" autocomplete="off">
+      </label>
+
+      <div class="actions">
+        <button type="reset" class="button button-quiet">Clear form</button>
+        <button type="submit" class="button button-primary">Submit enquiry</button>
+      </div>
+      <p class="privacy-note">Your information is used only to respond to this property enquiry.</p>
+    </form>
+  </main>
+</body>
+</html>
